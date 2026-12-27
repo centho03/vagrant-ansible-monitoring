@@ -1,6 +1,21 @@
-# DevOps Observability Lab
+# vagrant-ansible-monitoring
 
-Monitoring and logging for a six-VM lab, set up by one command.
+**One command builds a six-VM lab with full monitoring, centralized logging and alerting.**
+
+The VMs are created with Vagrant, configured with Ansible, updated through a Jenkins pipeline, and watched by Prometheus, Grafana and the ELK stack. Alerts go to Discord.
+
+### At a glance
+
+| Area | What it shows |
+|---|---|
+| **Infrastructure as code** | Six VMs created and configured by `./alchemy up`, safe to run again |
+| **Monitoring** | Prometheus collects VM, container and application metrics every 15 seconds. Three Grafana dashboards |
+| **Logging** | Filebeat, Logstash, a two-node Elasticsearch cluster and Kibana, with three dashboards |
+| **Alerting** | Nine alert rules, including a disk-full prediction and a combined CPU and memory rule. Log-pattern alerts. Critical alerts go to their own channel |
+| **CI/CD** | Eight-stage Jenkins pipeline: linting, tests, security scans, image build, agent rollout, deploy, smoke and load tests, automatic rollback |
+| **Security** | Key-only SSH, default-deny firewalls, secrets kept out of git |
+
+**Tech:** Vagrant, VirtualBox, Ansible, Jenkins, Docker, Prometheus, Grafana, Elasticsearch, Logstash, Kibana, Filebeat, Python (FastAPI), React
 
 ## Overview
 
@@ -56,8 +71,8 @@ Logs (pushed)
 ## Setup
 
 ```bash
-git clone https://github.com/centho03/devops-observability-lab.git
-cd devops-observability-lab
+git clone https://github.com/centho03/vagrant-ansible-monitoring.git
+cd vagrant-ansible-monitoring
 ./alchemy doctor   # checks tools, memory, disk and VM names
 ./alchemy up       # creates and configures everything
 ```
